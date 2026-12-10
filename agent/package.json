@@ -1,0 +1,23 @@
+{
+  "name": "payeesure-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PayeeSure AP agent CLI and demo runner for QDay Aevum Testnet",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "payeesure-agent": "src/cli.js"
+  },
+  "scripts": {
+    "abi": "node scripts/export-abi.js",
+    "test": "node --test test/*.test.js",
+    "agent": "node src/cli.js",
+    "demo": "node scripts/demo.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "viem": "^2.57.20"
+  }
+}

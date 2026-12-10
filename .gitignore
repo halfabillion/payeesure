@@ -1,0 +1,17 @@
+out/
+cache/
+broadcast/*/dry-run/
+broadcast/**/run-*.json
+!broadcast/**/run-latest.json
+.env
+.env.*
+*.key
+secrets/
+node_modules/
+agent/node_modules/
+demo-output/31337/
+demo-output/**/agent-ledger.json
+demo-output/**/agent-decisions.jsonl
+demo-output/**/agent.config.json
+deployments/31337.json
+demo-output/compose/

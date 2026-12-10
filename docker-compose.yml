@@ -1,0 +1,42 @@
+# One-command local demo:  docker compose up --build   →  http://localhost:3000/?network=local
+# `chain` is a throw-away anvil (chain 31337). `app` deploys PayeeSure + a mock 6-decimal tUSD8 on it,
+# seeds demo payees/invoices, and serves the web app. The real Aevum testnet (44005) is used
+# with a wallet instead: see README "Aevum Testnet". Nothing here touches a real network or real keys.
+services:
+  chain:
+    image: ghcr.io/foundry-rs/foundry:latest
+    entrypoint: ["anvil", "--host", "0.0.0.0", "--port", "8545", "--silent"]
+    ports: ["8545:8545"]
+    healthcheck:
+      test: ["CMD", "cast", "chain-id", "--rpc-url", "http://127.0.0.1:8545"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      chain:
+        condition: service_healthy
+    environment:
+      CHAIN_RPC: http://chain:8545          # how the container reaches the chain
+      PUBLIC_RPC: http://localhost:8545     # how your browser reaches it
+      COOLING_OFF: "120"                    # seconds a paid invoice can be recalled
+      PAYOUT_DELAY: "300"                   # seconds before a payout change can be finalised
+    ports: ["3000:3000"]
+
+  # Optional: replays the scripted judging walkthrough (register, lookalike refused, CoP outcomes,
+  # pay, recall, agent session, prompt-injected invoice, revoke...) as real transactions.
+  #   docker compose --profile demo run --rm demo
+  demo:
+    profiles: ["demo"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      chain:
+        condition: service_healthy
+    entrypoint: ["node", "/app/agent/scripts/demo.js", "--local", "--rpc", "http://chain:8545", "--secrets-dir", "/tmp/demo-secrets", "--out", "/out"]
+    volumes: ["./demo-output/compose:/out"]

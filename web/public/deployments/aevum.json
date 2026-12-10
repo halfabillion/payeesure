@@ -1,0 +1,7 @@
+{
+  "network": "aevum",
+  "chainId": 44005,
+  "rpcUrl": "https://rpc-test.qday.info",
+  "explorer": "https://explorer-test.qday.info",
+  "deployed": false
+}

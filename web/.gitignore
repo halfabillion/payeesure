@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+test-results/
+playwright-report/
+public/deployments/local.json
+public/deployments/fork.json
+*.tsbuildinfo
+next-env.d.ts
